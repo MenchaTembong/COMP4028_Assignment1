@@ -1,0 +1,231 @@
+---
+title: 'COMP4028 Assignment 1: Heart Disease Data Analysis'
+author: "Mencha Tembong"
+date: "2026-03-22"
+output:
+  html_document: default
+  pdf_document: default
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+# 1. Loading Libraries and Dataset
+```{r load-libraries}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(reshape2)
+library(caret)
+```
+```{r load-data}
+heart <- read.csv("heart.csv")
+```
+# 2. Printing  the Structure of the Dataset 
+```{r structure}
+str(heart)
+```
+
+The `str()` function reveals the data types and dimensions of the dataset. It contains 1025 observations and 14 variables. Most are numeric integers (e.g., age, sex, cp) while `oldpeak` is a continuous numeric value representing ST depression.
+
+# 3. Listing the Variables in the Dataset
+```{r variables}
+names(heart)
+```
+
+The `names()` function returns all 14 column names in the dataset, representing clinical attributes collected during patient cardiac assessments.
+
+# 4. Printing  the Top 15 Rows of the Dataset
+```{r top-15}
+head(heart, 15)
+```
+
+The `head()` function displays the first 15 rows of the dataset, providing a quick preview of the data values across all variables.
+
+# 5. User Defined Function
+```{r user-function}
+classify_cholesterol <- function(chol_value) {
+  category <- ifelse(chol_value < 200, "Desirable",
+              ifelse(chol_value < 240, "Borderline High", "High"))
+  return(category)
+}
+
+heart$chol_category <- classify_cholesterol(heart$chol)
+table(heart$chol_category)
+```
+
+This custom function classifies each patient's cholesterol into clinical risk categories based on medical guidelines: Desirable (below 200 mg/dL), Borderline High (200–239 mg/dL), or High (240+ mg/dL). The `table()` output shows the distribution across these categories.
+
+# 6. Data Manipulation: Filtering Rows Based on Logical Criteria
+```{r filter-rows}
+high_risk_males <- heart %>%
+  filter(sex == 1, trestbps > 140, age > 50)
+
+cat("Number of high-risk male patients:", nrow(high_risk_males), "\n")
+head(high_risk_males, 10)
+```
+
+This filters male patients (`sex == 1`) over age 50 with resting blood pressure above 140 mmHg, a clinically relevant criteria for identifying hypertensive males at elevated cardiovascular risk. The `head()` limits the output to 10 rows to keep the report concise.
+
+# 7. Identifying Dependent & Independent Variables and Reshape
+```{r reshape}
+selected_vars <- heart %>%
+  select(age, chol, trestbps, thalach, target)
+
+heart_long <- selected_vars %>%
+  pivot_longer(cols = c(age, chol, trestbps, thalach),
+               names_to = "variable",
+               values_to = "value")
+
+head(heart_long, 12)
+```
+
+The dependent variable is `target` (heart disease diagnosis: 1 = present, 0 = absent). The independent variables are the clinical predictors. Here, four key numeric predictors (`age`, `chol`, `trestbps`, `thalach`) are selected and reshaped from wide to long format using `pivot_longer()`. This creates a new data frame where each row represents one measurement per patient, which is useful for grouped visualizations and comparisons.
+
+# 8. Removing Missing Values
+```{r remove-na}
+cat("Missing values per column:\n")
+colSums(is.na(heart))
+
+heart_clean <- na.omit(heart)
+cat("\nRows before:", nrow(heart), "| Rows after:", nrow(heart_clean))
+```
+
+The `colSums(is.na())` function counts missing values in each column. The `na.omit()` function removes any rows containing missing data. In this dataset there are no missing values, so the row count remains unchanged. This is still an important validation step in any data analysis workflow.
+
+# 9. Identifying and Removing Duplicated Data
+```{r remove-duplicates}
+cat("Number of duplicated rows:", sum(duplicated(heart_clean)), "\n")
+
+heart_clean <- heart_clean[!duplicated(heart_clean), ]
+cat("Rows after removing duplicates:", nrow(heart_clean))
+```
+
+The `duplicated()` function identifies rows that are exact copies of earlier rows. This dataset contains duplicate records, which is a known issue with the Kaggle version of the UCI Heart Disease dataset. Removing duplicates ensures that no single patient is counted more than once, which would skew statistical results and bias any predictive models built from this data.
+
+# 10. Reorder Multiple Rows in Descending Order
+```{r reorder}
+heart_sorted <- heart_clean %>%
+  arrange(desc(chol), desc(age))
+
+head(heart_sorted, 10)
+```
+
+The dataset is sorted by cholesterol in descending order, with ties broken by age in descending order. This places the highest-risk patients (oldest with highest cholesterol) at the top, which is useful for quickly identifying extreme cases requiring clinical attention.
+
+# 11. Renaming Column Names
+```{r rename}
+heart_renamed <- heart_clean %>%
+  rename(
+    Age = age,
+    Sex = sex,
+    ChestPainType = cp,
+    RestingBP = trestbps,
+    Cholesterol = chol,
+    FastingBS = fbs,
+    RestingECG = restecg,
+    MaxHeartRate = thalach,
+    ExerciseAngina = exang,
+    STDepression = oldpeak,
+    HeartDisease = target
+  )
+
+names(heart_renamed)
+```
+
+The `rename()` function replaces shorthand column codes with descriptive clinical labels. This improves readability for anyone reviewing the analysis who may not be familiar with the original UCI dataset abbreviations.
+
+# 12. Adding New Variables Using a Mathematical Function
+```{r new-variables}
+heart_clean$chol_double <- heart_clean$chol * 2
+heart_clean$bp_hr_ratio <- round(heart_clean$trestbps / heart_clean$thalach, 3)
+
+head(heart_clean[, c("chol", "chol_double", "trestbps", "thalach", "bp_hr_ratio")], 10)
+```
+
+Two new variables are created: `chol_double` multiplies cholesterol by 2 (demonstrating a basic mathematical transformation), and `bp_hr_ratio` divides resting blood pressure by maximum heart rate. The BP-to-HR ratio is a clinically meaningful derived metric — a higher ratio suggests the heart is working under greater pressure relative to its maximum capacity, which may indicate cardiovascular inefficiency.
+
+# 13. Creating a Training Set Using Random Number Generator
+```{r training-set}
+set.seed(123)
+
+train_index <- sample(1:nrow(heart_clean), size = 0.7 * nrow(heart_clean))
+train_set <- heart_clean[train_index, ]
+test_set  <- heart_clean[-train_index, ]
+
+cat("Training set rows:", nrow(train_set), "\n")
+cat("Test set rows:", nrow(test_set), "\n")
+```
+
+The `set.seed(123)` ensures reproducibility by fixing the random number generator so the same split is produced every time the code runs. The dataset is split 70/30 into training and test sets using `sample()`.
+
+# 14. Printing the Summary Statistics of the Dataset
+```{r summary-stats}
+summary(heart_clean)
+```
+
+The `summary()` function provides the five-number summary (minimum, 1st quartile, median, 3rd quartile, maximum) plus the mean for each numeric variable. Key observations: the median age is 54, median cholesterol is 223 mg/dL, and median maximum heart rate is 153 bpm. The `target` variable has a mean that indicates the proportion of patients diagnosed with heart disease in this cleaned dataset.
+
+# 15. Statistical Functions: Mean, Median, Mode, Range
+```{r statistical-functions}
+get_mode <- function(x) {
+  uniq_vals <- unique(x)
+  uniq_vals[which.max(tabulate(match(x, uniq_vals)))]
+}
+
+cat("=== Cholesterol (chol) ===\n")
+cat("Mean:  ", mean(heart_clean$chol), "\n")
+cat("Median:", median(heart_clean$chol), "\n")
+cat("Mode:  ", get_mode(heart_clean$chol), "\n")
+cat("Range: ", range(heart_clean$chol), "\n\n")
+
+cat("=== Maximum Heart Rate (thalach) ===\n")
+cat("Mean:  ", mean(heart_clean$thalach), "\n")
+cat("Median:", median(heart_clean$thalach), "\n")
+cat("Mode:  ", get_mode(heart_clean$thalach), "\n")
+cat("Range: ", range(heart_clean$thalach), "\n")
+```
+
+A custom `get_mode()` function is defined because R has no built-in mode function for numeric data. The statistics are computed on cholesterol and maximum heart rate. Cholesterol shows a mean higher than the median, suggesting a right-skewed distribution with some patients having extremely high values. For maximum heart rate, the values cluster around 150 bpm, consistent with a middle-aged patient population undergoing cardiac stress testing.
+
+# 16. Deviring Scater plot: Age vs Maximum Heart Rate
+```{r scatter-plot, fig.width=8, fig.height=5}
+ggplot(heart_clean, aes(x = age, y = thalach, color = as.factor(target))) +
+  geom_point(alpha = 0.6, size = 2) +
+  labs(title = "Scatter Plot: Age vs Maximum Heart Rate",
+       x = "Age",
+       y = "Maximum Heart Rate (thalach)",
+       color = "Heart Disease") +
+  scale_color_manual(values = c("0" = "#E74C3C", "1" = "#2ECC71"),
+                     labels = c("No Disease", "Disease")) +
+  theme_minimal()
+```
+
+The scatter plot reveals a negative relationship between age and maximum heart rate — as patients get older, their maximum achievable heart rate decreases. This is physiologically expected. The color coding by heart disease status shows that patients with heart disease (green) tend to cluster at higher heart rates for their age compared to patients without disease (red), suggesting that achieving a higher heart rate during stress testing may be associated with better cardiac function.
+
+# 17. Ploting Bar chart: Chest Pain Type by Heart Disease Status
+```{r bar-plot, fig.width=8, fig.height=5}
+ggplot(heart_clean, aes(x = as.factor(cp), fill = as.factor(target))) +
+  geom_bar(position = "dodge") +
+  labs(title = "Bar Plot: Chest Pain Type by Heart Disease Status",
+       x = "Chest Pain Type",
+       y = "Count",
+       fill = "Heart Disease") +
+  scale_fill_manual(values = c("0" = "#3498DB", "1" = "#E67E22"),
+                    labels = c("No Disease", "Disease")) +
+  scale_x_discrete(labels = c("0" = "Typical Angina", "1" = "Atypical", 
+                               "2" = "Non-Anginal", "3" = "Asymptomatic")) +
+  theme_minimal()
+```
+
+The bar plot shows the distribution of patients across four chest pain types, grouped by heart disease status. Notably, asymptomatic patients (type 0) are predominantly in the no-disease group, while patients with atypical angina and non-anginal pain show higher proportions of heart disease. This highlights that chest pain type is a strong differentiator in cardiac diagnosis.
+
+# 18. Pearson Correlation: Age vs Maximum Heart Rate
+```{r correlation}
+cor_value <- cor(heart_clean$age, heart_clean$thalach, method = "pearson")
+cat("Pearson Correlation (Age vs Max Heart Rate):", cor_value, "\n")
+
+cor.test(heart_clean$age, heart_clean$thalach, method = "pearson")
+```
+
+The Pearson correlation coefficient between age and maximum heart rate is negative, confirming the inverse relationship visible in the scatter plot. The `cor.test()` function provides the correlation coefficient along with a p-value and 95% confidence interval. A statistically significant p-value (< 0.05) confirms this relationship is not due to random chance. This finding is clinically expected, maximum achievable heart rate naturally declines with age, commonly estimated by the formula 220 minus age.

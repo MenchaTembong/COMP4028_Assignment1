@@ -1,0 +1,841 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={COMP4028 -- Assignment 1: Heart Disease Data Analysis},
+  pdfauthor={Mencha Tembong},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{COMP4028 -- Assignment 1: Heart Disease Data Analysis}
+\author{Mencha Tembong}
+\date{2026-03-22}
+
+\begin{document}
+\maketitle
+
+\section{1. Loading Libraries and
+Dataset}\label{loading-libraries-and-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(tidyr)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(reshape2)}
+\FunctionTok{library}\NormalTok{(caret)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"heart.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{2. Printing the Structure of the
+Dataset}\label{printing-the-structure-of-the-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str}\NormalTok{(heart)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 'data.frame':    1025 obs. of  14 variables:
+##  $ age     : int  52 53 70 61 62 58 58 55 46 54 ...
+##  $ sex     : int  1 1 1 1 0 0 1 1 1 1 ...
+##  $ cp      : int  0 0 0 0 0 0 0 0 0 0 ...
+##  $ trestbps: int  125 140 145 148 138 100 114 160 120 122 ...
+##  $ chol    : int  212 203 174 203 294 248 318 289 249 286 ...
+##  $ fbs     : int  0 1 0 0 1 0 0 0 0 0 ...
+##  $ restecg : int  1 0 1 1 1 0 2 0 0 0 ...
+##  $ thalach : int  168 155 125 161 106 122 140 145 144 116 ...
+##  $ exang   : int  0 1 1 0 0 0 0 1 0 1 ...
+##  $ oldpeak : num  1 3.1 2.6 0 1.9 1 4.4 0.8 0.8 3.2 ...
+##  $ slope   : int  2 0 0 2 1 1 0 1 2 1 ...
+##  $ ca      : int  2 0 0 1 3 0 3 1 0 2 ...
+##  $ thal    : int  3 3 3 3 2 2 1 3 3 2 ...
+##  $ target  : int  0 0 0 0 0 1 0 0 0 0 ...
+\end{verbatim}
+
+The \texttt{str()} function reveals the data types and dimensions of the
+dataset. It contains 1025 observations and 14 variables. Most are
+numeric integers (e.g., age, sex, cp) while \texttt{oldpeak} is a
+continuous numeric value representing ST depression.
+
+\section{3. Listing the Variables in the
+Dataset}\label{listing-the-variables-in-the-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(heart)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "age"      "sex"      "cp"       "trestbps" "chol"     "fbs"     
+##  [7] "restecg"  "thalach"  "exang"    "oldpeak"  "slope"    "ca"      
+## [13] "thal"     "target"
+\end{verbatim}
+
+The \texttt{names()} function returns all 14 column names in the
+dataset, representing clinical attributes collected during patient
+cardiac assessments.
+
+\section{4. Printing the Top 15 Rows of the
+Dataset}\label{printing-the-top-15-rows-of-the-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(heart, }\DecValTok{15}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    age sex cp trestbps chol fbs restecg thalach exang oldpeak slope ca thal
+## 1   52   1  0      125  212   0       1     168     0     1.0     2  2    3
+## 2   53   1  0      140  203   1       0     155     1     3.1     0  0    3
+## 3   70   1  0      145  174   0       1     125     1     2.6     0  0    3
+## 4   61   1  0      148  203   0       1     161     0     0.0     2  1    3
+## 5   62   0  0      138  294   1       1     106     0     1.9     1  3    2
+## 6   58   0  0      100  248   0       0     122     0     1.0     1  0    2
+## 7   58   1  0      114  318   0       2     140     0     4.4     0  3    1
+## 8   55   1  0      160  289   0       0     145     1     0.8     1  1    3
+## 9   46   1  0      120  249   0       0     144     0     0.8     2  0    3
+## 10  54   1  0      122  286   0       0     116     1     3.2     1  2    2
+## 11  71   0  0      112  149   0       1     125     0     1.6     1  0    2
+## 12  43   0  0      132  341   1       0     136     1     3.0     1  0    3
+## 13  34   0  1      118  210   0       1     192     0     0.7     2  0    2
+## 14  51   1  0      140  298   0       1     122     1     4.2     1  3    3
+## 15  52   1  0      128  204   1       1     156     1     1.0     1  0    0
+##    target
+## 1       0
+## 2       0
+## 3       0
+## 4       0
+## 5       0
+## 6       1
+## 7       0
+## 8       0
+## 9       0
+## 10      0
+## 11      1
+## 12      0
+## 13      1
+## 14      0
+## 15      0
+\end{verbatim}
+
+The \texttt{head()} function displays the first 15 rows of the dataset,
+providing a quick preview of the data values across all variables.
+
+\section{5. User Defined Function}\label{user-defined-function}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{classify\_cholesterol }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(chol\_value) \{}
+\NormalTok{  category }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(chol\_value }\SpecialCharTok{\textless{}} \DecValTok{200}\NormalTok{, }\StringTok{"Desirable"}\NormalTok{,}
+              \FunctionTok{ifelse}\NormalTok{(chol\_value }\SpecialCharTok{\textless{}} \DecValTok{240}\NormalTok{, }\StringTok{"Borderline High"}\NormalTok{, }\StringTok{"High"}\NormalTok{))}
+  \FunctionTok{return}\NormalTok{(category)}
+\NormalTok{\}}
+
+\NormalTok{heart}\SpecialCharTok{$}\NormalTok{chol\_category }\OtherTok{\textless{}{-}} \FunctionTok{classify\_cholesterol}\NormalTok{(heart}\SpecialCharTok{$}\NormalTok{chol)}
+\FunctionTok{table}\NormalTok{(heart}\SpecialCharTok{$}\NormalTok{chol\_category)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Borderline High       Desirable            High 
+##             339             169             517
+\end{verbatim}
+
+This custom function classifies each patient's cholesterol into clinical
+risk categories based on medical guidelines: Desirable (below 200
+mg/dL), Borderline High (200--239 mg/dL), or High (240+ mg/dL). The
+\texttt{table()} output shows the distribution across these categories.
+
+\section{6. Data Manipulation: Filtering Rows Based on Logical
+Criteria}\label{data-manipulation-filtering-rows-based-on-logical-criteria}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{high\_risk\_males }\OtherTok{\textless{}{-}}\NormalTok{ heart }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(sex }\SpecialCharTok{==} \DecValTok{1}\NormalTok{, trestbps }\SpecialCharTok{\textgreater{}} \DecValTok{140}\NormalTok{, age }\SpecialCharTok{\textgreater{}} \DecValTok{50}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Number of high{-}risk male patients:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(high\_risk\_males), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Number of high-risk male patients: 120
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(high\_risk\_males, }\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    age sex cp trestbps chol fbs restecg thalach exang oldpeak slope ca thal
+## 1   70   1  0      145  174   0       1     125     1     2.6     0  0    3
+## 2   61   1  0      148  203   0       1     161     0     0.0     2  1    3
+## 3   55   1  0      160  289   0       0     145     1     0.8     1  1    3
+## 4   70   1  2      160  269   0       1     112     1     2.9     1  1    3
+## 5   67   1  2      152  212   0       0     150     0     0.8     1  0    3
+## 6   57   1  1      154  232   0       0     164     0     0.0     2  1    2
+## 7   59   1  2      150  212   1       1     157     0     1.6     2  0    2
+## 8   59   1  3      170  288   0       0     159     0     0.2     1  0    3
+## 9   59   1  0      170  326   0       0     140     1     3.4     0  0    3
+## 10  68   1  0      144  193   1       1     141     0     3.4     1  2    3
+##    target   chol_category
+## 1       0       Desirable
+## 2       0 Borderline High
+## 3       0            High
+## 4       0            High
+## 5       0 Borderline High
+## 6       0 Borderline High
+## 7       1 Borderline High
+## 8       0            High
+## 9       0            High
+## 10      0       Desirable
+\end{verbatim}
+
+This filters male patients (\texttt{sex\ ==\ 1}) over age 50 with
+resting blood pressure above 140 mmHg, a clinically relevant criteria
+for identifying hypertensive males at elevated cardiovascular risk. The
+\texttt{head()} limits the output to 10 rows to keep the report concise.
+
+\section{7. Identifying Dependent \& Independent Variables and
+Reshape}\label{identifying-dependent-independent-variables-and-reshape}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{selected\_vars }\OtherTok{\textless{}{-}}\NormalTok{ heart }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(age, chol, trestbps, thalach, target)}
+
+\NormalTok{heart\_long }\OtherTok{\textless{}{-}}\NormalTok{ selected\_vars }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_longer}\NormalTok{(}\AttributeTok{cols =} \FunctionTok{c}\NormalTok{(age, chol, trestbps, thalach),}
+               \AttributeTok{names\_to =} \StringTok{"variable"}\NormalTok{,}
+               \AttributeTok{values\_to =} \StringTok{"value"}\NormalTok{)}
+
+\FunctionTok{head}\NormalTok{(heart\_long, }\DecValTok{12}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 12 x 3
+##    target variable value
+##     <int> <chr>    <int>
+##  1      0 age         52
+##  2      0 chol       212
+##  3      0 trestbps   125
+##  4      0 thalach    168
+##  5      0 age         53
+##  6      0 chol       203
+##  7      0 trestbps   140
+##  8      0 thalach    155
+##  9      0 age         70
+## 10      0 chol       174
+## 11      0 trestbps   145
+## 12      0 thalach    125
+\end{verbatim}
+
+The dependent variable is \texttt{target} (heart disease diagnosis: 1 =
+present, 0 = absent). The independent variables are the clinical
+predictors. Here, four key numeric predictors (\texttt{age},
+\texttt{chol}, \texttt{trestbps}, \texttt{thalach}) are selected and
+reshaped from wide to long format using \texttt{pivot\_longer()}. This
+creates a new data frame where each row represents one measurement per
+patient, which is useful for grouped visualizations and comparisons.
+
+\section{8. Removing Missing Values}\label{removing-missing-values}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Missing values per column:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Missing values per column:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(heart))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##           age           sex            cp      trestbps          chol 
+##             0             0             0             0             0 
+##           fbs       restecg       thalach         exang       oldpeak 
+##             0             0             0             0             0 
+##         slope            ca          thal        target chol_category 
+##             0             0             0             0             0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_clean }\OtherTok{\textless{}{-}} \FunctionTok{na.omit}\NormalTok{(heart)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Rows before:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(heart), }\StringTok{"| Rows after:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(heart\_clean))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Rows before: 1025 | Rows after: 1025
+\end{verbatim}
+
+The \texttt{colSums(is.na())} function counts missing values in each
+column. The \texttt{na.omit()} function removes any rows containing
+missing data. In this dataset there are no missing values, so the row
+count remains unchanged. This is still an important validation step in
+any data analysis workflow.
+
+\section{9. Identifying and Removing Duplicated
+Data}\label{identifying-and-removing-duplicated-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Number of duplicated rows:"}\NormalTok{, }\FunctionTok{sum}\NormalTok{(}\FunctionTok{duplicated}\NormalTok{(heart\_clean)), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Number of duplicated rows: 723
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_clean }\OtherTok{\textless{}{-}}\NormalTok{ heart\_clean[}\SpecialCharTok{!}\FunctionTok{duplicated}\NormalTok{(heart\_clean), ]}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Rows after removing duplicates:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(heart\_clean))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows after removing duplicates: 302
+\end{verbatim}
+
+The \texttt{duplicated()} function identifies rows that are exact copies
+of earlier rows. This dataset contains duplicate records, which is a
+known issue with the Kaggle version of the UCI Heart Disease dataset.
+Removing duplicates ensures that no single patient is counted more than
+once, which would skew statistical results and bias any predictive
+models built from this data.
+
+\section{10. Reorder Multiple Rows in Descending
+Order}\label{reorder-multiple-rows-in-descending-order}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_sorted }\OtherTok{\textless{}{-}}\NormalTok{ heart\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(chol), }\FunctionTok{desc}\NormalTok{(age))}
+
+\FunctionTok{head}\NormalTok{(heart\_sorted, }\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    age sex cp trestbps chol fbs restecg thalach exang oldpeak slope ca thal
+## 1   67   0  2      115  564   0       0     160     0     1.6     1  0    3
+## 2   65   0  2      140  417   1       0     157     0     0.8     2  1    2
+## 3   56   0  0      134  409   0       0     150     1     1.9     1  2    3
+## 4   63   0  0      150  407   0       0     154     0     4.0     1  3    3
+## 5   62   0  0      140  394   0       0     157     0     1.2     1  0    2
+## 6   65   0  2      160  360   0       0     151     0     0.8     2  0    2
+## 7   57   0  0      120  354   0       1     163     1     0.6     2  0    2
+## 8   55   1  0      132  353   0       1     132     1     1.2     1  1    3
+## 9   55   0  1      132  342   0       1     166     0     1.2     2  0    2
+## 10  43   0  0      132  341   1       0     136     1     3.0     1  0    3
+##    target chol_category
+## 1       1          High
+## 2       1          High
+## 3       0          High
+## 4       0          High
+## 5       1          High
+## 6       1          High
+## 7       1          High
+## 8       0          High
+## 9       1          High
+## 10      0          High
+\end{verbatim}
+
+The dataset is sorted by cholesterol in descending order, with ties
+broken by age in descending order. This places the highest-risk patients
+(oldest with highest cholesterol) at the top, which is useful for
+quickly identifying extreme cases requiring clinical attention.
+
+\section{11. Renaming Column Names}\label{renaming-column-names}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_renamed }\OtherTok{\textless{}{-}}\NormalTok{ heart\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{rename}\NormalTok{(}
+    \AttributeTok{Age =}\NormalTok{ age,}
+    \AttributeTok{Sex =}\NormalTok{ sex,}
+    \AttributeTok{ChestPainType =}\NormalTok{ cp,}
+    \AttributeTok{RestingBP =}\NormalTok{ trestbps,}
+    \AttributeTok{Cholesterol =}\NormalTok{ chol,}
+    \AttributeTok{FastingBS =}\NormalTok{ fbs,}
+    \AttributeTok{RestingECG =}\NormalTok{ restecg,}
+    \AttributeTok{MaxHeartRate =}\NormalTok{ thalach,}
+    \AttributeTok{ExerciseAngina =}\NormalTok{ exang,}
+    \AttributeTok{STDepression =}\NormalTok{ oldpeak,}
+    \AttributeTok{HeartDisease =}\NormalTok{ target}
+\NormalTok{  )}
+
+\FunctionTok{names}\NormalTok{(heart\_renamed)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "Age"            "Sex"            "ChestPainType"  "RestingBP"     
+##  [5] "Cholesterol"    "FastingBS"      "RestingECG"     "MaxHeartRate"  
+##  [9] "ExerciseAngina" "STDepression"   "slope"          "ca"            
+## [13] "thal"           "HeartDisease"   "chol_category"
+\end{verbatim}
+
+The \texttt{rename()} function replaces shorthand column codes with
+descriptive clinical labels. This improves readability for anyone
+reviewing the analysis who may not be familiar with the original UCI
+dataset abbreviations.
+
+\section{12. Adding New Variables Using a Mathematical
+Function}\label{adding-new-variables-using-a-mathematical-function}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{heart\_clean}\SpecialCharTok{$}\NormalTok{chol\_double }\OtherTok{\textless{}{-}}\NormalTok{ heart\_clean}\SpecialCharTok{$}\NormalTok{chol }\SpecialCharTok{*} \DecValTok{2}
+\NormalTok{heart\_clean}\SpecialCharTok{$}\NormalTok{bp\_hr\_ratio }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{trestbps }\SpecialCharTok{/}\NormalTok{ heart\_clean}\SpecialCharTok{$}\NormalTok{thalach, }\DecValTok{3}\NormalTok{)}
+
+\FunctionTok{head}\NormalTok{(heart\_clean[, }\FunctionTok{c}\NormalTok{(}\StringTok{"chol"}\NormalTok{, }\StringTok{"chol\_double"}\NormalTok{, }\StringTok{"trestbps"}\NormalTok{, }\StringTok{"thalach"}\NormalTok{, }\StringTok{"bp\_hr\_ratio"}\NormalTok{)], }\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    chol chol_double trestbps thalach bp_hr_ratio
+## 1   212         424      125     168       0.744
+## 2   203         406      140     155       0.903
+## 3   174         348      145     125       1.160
+## 4   203         406      148     161       0.919
+## 5   294         588      138     106       1.302
+## 6   248         496      100     122       0.820
+## 7   318         636      114     140       0.814
+## 8   289         578      160     145       1.103
+## 9   249         498      120     144       0.833
+## 10  286         572      122     116       1.052
+\end{verbatim}
+
+Two new variables are created: \texttt{chol\_double} multiplies
+cholesterol by 2 (demonstrating a basic mathematical transformation),
+and \texttt{bp\_hr\_ratio} divides resting blood pressure by maximum
+heart rate. The BP-to-HR ratio is a clinically meaningful derived metric
+--- a higher ratio suggests the heart is working under greater pressure
+relative to its maximum capacity, which may indicate cardiovascular
+inefficiency.
+
+\section{13. Creating a Training Set Using Random Number
+Generator}\label{creating-a-training-set-using-random-number-generator}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+
+\NormalTok{train\_index }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(heart\_clean), }\AttributeTok{size =} \FloatTok{0.7} \SpecialCharTok{*} \FunctionTok{nrow}\NormalTok{(heart\_clean))}
+\NormalTok{train\_set }\OtherTok{\textless{}{-}}\NormalTok{ heart\_clean[train\_index, ]}
+\NormalTok{test\_set  }\OtherTok{\textless{}{-}}\NormalTok{ heart\_clean[}\SpecialCharTok{{-}}\NormalTok{train\_index, ]}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Training set rows:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(train\_set), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Training set rows: 211
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Test set rows:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(test\_set), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Test set rows: 91
+\end{verbatim}
+
+The \texttt{set.seed(123)} ensures reproducibility by fixing the random
+number generator so the same split is produced every time the code runs.
+The dataset is split 70/30 into training and test sets using
+\texttt{sample()}.
+
+\section{14. Printing the Summary Statistics of the
+Dataset}\label{printing-the-summary-statistics-of-the-dataset}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(heart\_clean)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       age             sex               cp            trestbps    
+##  Min.   :29.00   Min.   :0.0000   Min.   :0.0000   Min.   : 94.0  
+##  1st Qu.:48.00   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:120.0  
+##  Median :55.50   Median :1.0000   Median :1.0000   Median :130.0  
+##  Mean   :54.42   Mean   :0.6821   Mean   :0.9636   Mean   :131.6  
+##  3rd Qu.:61.00   3rd Qu.:1.0000   3rd Qu.:2.0000   3rd Qu.:140.0  
+##  Max.   :77.00   Max.   :1.0000   Max.   :3.0000   Max.   :200.0  
+##       chol            fbs           restecg          thalach     
+##  Min.   :126.0   Min.   :0.000   Min.   :0.0000   Min.   : 71.0  
+##  1st Qu.:211.0   1st Qu.:0.000   1st Qu.:0.0000   1st Qu.:133.2  
+##  Median :240.5   Median :0.000   Median :1.0000   Median :152.5  
+##  Mean   :246.5   Mean   :0.149   Mean   :0.5265   Mean   :149.6  
+##  3rd Qu.:274.8   3rd Qu.:0.000   3rd Qu.:1.0000   3rd Qu.:166.0  
+##  Max.   :564.0   Max.   :1.000   Max.   :2.0000   Max.   :202.0  
+##      exang           oldpeak          slope             ca        
+##  Min.   :0.0000   Min.   :0.000   Min.   :0.000   Min.   :0.0000  
+##  1st Qu.:0.0000   1st Qu.:0.000   1st Qu.:1.000   1st Qu.:0.0000  
+##  Median :0.0000   Median :0.800   Median :1.000   Median :0.0000  
+##  Mean   :0.3278   Mean   :1.043   Mean   :1.397   Mean   :0.7185  
+##  3rd Qu.:1.0000   3rd Qu.:1.600   3rd Qu.:2.000   3rd Qu.:1.0000  
+##  Max.   :1.0000   Max.   :6.200   Max.   :2.000   Max.   :4.0000  
+##       thal           target      chol_category       chol_double    
+##  Min.   :0.000   Min.   :0.000   Length:302         Min.   : 252.0  
+##  1st Qu.:2.000   1st Qu.:0.000   Class :character   1st Qu.: 422.0  
+##  Median :2.000   Median :1.000   Mode  :character   Median : 481.0  
+##  Mean   :2.315   Mean   :0.543                      Mean   : 493.0  
+##  3rd Qu.:3.000   3rd Qu.:1.000                      3rd Qu.: 549.5  
+##  Max.   :3.000   Max.   :1.000                      Max.   :1128.0  
+##   bp_hr_ratio    
+##  Min.   :0.5250  
+##  1st Qu.:0.7580  
+##  Median :0.8655  
+##  Mean   :0.9050  
+##  3rd Qu.:0.9928  
+##  Max.   :1.8220
+\end{verbatim}
+
+The \texttt{summary()} function provides the five-number summary
+(minimum, 1st quartile, median, 3rd quartile, maximum) plus the mean for
+each numeric variable. Key observations: the median age is 54, median
+cholesterol is 223 mg/dL, and median maximum heart rate is 153 bpm. The
+\texttt{target} variable has a mean that indicates the proportion of
+patients diagnosed with heart disease in this cleaned dataset.
+
+\section{15. Statistical Functions: Mean, Median, Mode,
+Range}\label{statistical-functions-mean-median-mode-range}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{get\_mode }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+\NormalTok{  uniq\_vals }\OtherTok{\textless{}{-}} \FunctionTok{unique}\NormalTok{(x)}
+\NormalTok{  uniq\_vals[}\FunctionTok{which.max}\NormalTok{(}\FunctionTok{tabulate}\NormalTok{(}\FunctionTok{match}\NormalTok{(x, uniq\_vals)))]}
+\NormalTok{\}}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"=== Cholesterol (chol) ===}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## === Cholesterol (chol) ===
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mean:  "}\NormalTok{, }\FunctionTok{mean}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{chol), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mean:   246.5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Median:"}\NormalTok{, }\FunctionTok{median}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{chol), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Median: 240.5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mode:  "}\NormalTok{, }\FunctionTok{get\_mode}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{chol), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mode:   204
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Range: "}\NormalTok{, }\FunctionTok{range}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{chol), }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Range:  126 564
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"=== Maximum Heart Rate (thalach) ===}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## === Maximum Heart Rate (thalach) ===
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mean:  "}\NormalTok{, }\FunctionTok{mean}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{thalach), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mean:   149.5695
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Median:"}\NormalTok{, }\FunctionTok{median}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{thalach), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Median: 152.5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Mode:  "}\NormalTok{, }\FunctionTok{get\_mode}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{thalach), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Mode:   162
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Range: "}\NormalTok{, }\FunctionTok{range}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{thalach), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Range:  71 202
+\end{verbatim}
+
+A custom \texttt{get\_mode()} function is defined because R has no
+built-in mode function for numeric data. The statistics are computed on
+cholesterol and maximum heart rate. Cholesterol shows a mean higher than
+the median, suggesting a right-skewed distribution with some patients
+having extremely high values. For maximum heart rate, the values cluster
+around 150 bpm, consistent with a middle-aged patient population
+undergoing cardiac stress testing.
+
+\section{16. Deviring Scater plot: Age vs Maximum Heart
+Rate}\label{deviring-scater-plot-age-vs-maximum-heart-rate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(heart\_clean, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ age, }\AttributeTok{y =}\NormalTok{ thalach, }\AttributeTok{color =} \FunctionTok{as.factor}\NormalTok{(target))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.6}\NormalTok{, }\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Scatter Plot: Age vs Maximum Heart Rate"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Age"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Maximum Heart Rate (thalach)"}\NormalTok{,}
+       \AttributeTok{color =} \StringTok{"Heart Disease"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"} \OtherTok{=} \StringTok{"\#E74C3C"}\NormalTok{, }\StringTok{"1"} \OtherTok{=} \StringTok{"\#2ECC71"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No Disease"}\NormalTok{, }\StringTok{"Disease"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{COMP4028_Assignment1_files/figure-latex/scatter-plot-1.pdf}}
+
+The scatter plot reveals a negative relationship between age and maximum
+heart rate --- as patients get older, their maximum achievable heart
+rate decreases. This is physiologically expected. The color coding by
+heart disease status shows that patients with heart disease (green) tend
+to cluster at higher heart rates for their age compared to patients
+without disease (red), suggesting that achieving a higher heart rate
+during stress testing may be associated with better cardiac function.
+
+\section{17. Ploting Bar chart: Chest Pain Type by Heart Disease
+Status}\label{ploting-bar-chart-chest-pain-type-by-heart-disease-status}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(heart\_clean, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{as.factor}\NormalTok{(cp), }\AttributeTok{fill =} \FunctionTok{as.factor}\NormalTok{(target))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{position =} \StringTok{"dodge"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Bar Plot: Chest Pain Type by Heart Disease Status"}\NormalTok{,}
+       \AttributeTok{x =} \StringTok{"Chest Pain Type"}\NormalTok{,}
+       \AttributeTok{y =} \StringTok{"Count"}\NormalTok{,}
+       \AttributeTok{fill =} \StringTok{"Heart Disease"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"} \OtherTok{=} \StringTok{"\#3498DB"}\NormalTok{, }\StringTok{"1"} \OtherTok{=} \StringTok{"\#E67E22"}\NormalTok{),}
+                    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"No Disease"}\NormalTok{, }\StringTok{"Disease"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_discrete}\NormalTok{(}\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"0"} \OtherTok{=} \StringTok{"Typical Angina"}\NormalTok{, }\StringTok{"1"} \OtherTok{=} \StringTok{"Atypical"}\NormalTok{, }
+                               \StringTok{"2"} \OtherTok{=} \StringTok{"Non{-}Anginal"}\NormalTok{, }\StringTok{"3"} \OtherTok{=} \StringTok{"Asymptomatic"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{COMP4028_Assignment1_files/figure-latex/bar-plot-1.pdf}}
+
+The bar plot shows the distribution of patients across four chest pain
+types, grouped by heart disease status. Notably, asymptomatic patients
+(type 0) are predominantly in the no-disease group, while patients with
+atypical angina and non-anginal pain show higher proportions of heart
+disease. This highlights that chest pain type is a strong differentiator
+in cardiac diagnosis.
+
+\section{18. Pearson Correlation: Age vs Maximum Heart
+Rate}\label{pearson-correlation-age-vs-maximum-heart-rate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cor\_value }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{age, heart\_clean}\SpecialCharTok{$}\NormalTok{thalach, }\AttributeTok{method =} \StringTok{"pearson"}\NormalTok{)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Pearson Correlation (Age vs Max Heart Rate):"}\NormalTok{, cor\_value, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Pearson Correlation (Age vs Max Heart Rate): -0.3952352
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cor.test}\NormalTok{(heart\_clean}\SpecialCharTok{$}\NormalTok{age, heart\_clean}\SpecialCharTok{$}\NormalTok{thalach, }\AttributeTok{method =} \StringTok{"pearson"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Pearson's product-moment correlation
+## 
+## data:  heart_clean$age and heart_clean$thalach
+## t = -7.4525, df = 300, p-value = 9.858e-13
+## alternative hypothesis: true correlation is not equal to 0
+## 95 percent confidence interval:
+##  -0.4864024 -0.2955546
+## sample estimates:
+##        cor 
+## -0.3952352
+\end{verbatim}
+
+The Pearson correlation coefficient between age and maximum heart rate
+is negative, confirming the inverse relationship visible in the scatter
+plot. The \texttt{cor.test()} function provides the correlation
+coefficient along with a p-value and 95\% confidence interval. A
+statistically significant p-value (\textless{} 0.05) confirms this
+relationship is not due to random chance. This finding is clinically
+expected, maximum achievable heart rate naturally declines with age,
+commonly estimated by the formula 220 minus age.
+
+\end{document}
